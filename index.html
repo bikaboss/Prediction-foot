@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyse & Prédiction de Match</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #000;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    h2 {
+      color: #00e0ff;
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      background: red;
+      border: none;
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .result {
+      margin-top: 20px;
+      background: #111;
+      padding: 15px;
+      border-radius: 5px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <h2>🔍 Analyse de Match & Prédiction Avancée</h2>
+
+  <input type="text" id="team1" placeholder="Équipe 1">
+  <input type="number" id="odds1" placeholder="Cote Équipe 1">
+  <input type="text" id="team2" placeholder="Équipe 2">
+  <input type="number" id="odds2" placeholder="Cote Équipe 2">
+  <button onclick="analyser()">Analyser</button>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    function analyser() {
+      const team1 = document.getElementById('team1').value;
+      const odds1 = parseFloat(document.getElementById('odds1').value);
+      const team2 = document.getElementById('team2').value;
+      const odds2 = parseFloat(document.getElementById('odds2').value);
+
+      if (!team1 || !team2 || !odds1 || !odds2) {
+        document.getElementById('result').innerHTML = "<p>⚠️ Remplis tous les champs !</p>";
+        return;
+      }
+
+      // Conversion cotes -> probabilité
+      const p1 = (1 / odds1) * 100;
+      const p2 = (1 / odds2) * 100;
+      const total = p1 + p2;
+      const adj1 = (p1 / total * 100).toFixed(2);
+      const adj2 = (p2 / total * 100).toFixed(2);
+
+      // Prédiction
+      let prediction = "";
+      if (adj1 > adj2) prediction = `${team1} 2-1 ${team2}`;
+      else if (adj2 > adj1) prediction = `${team1} 1-2 ${team2}`;
+      else prediction = `${team1} 2-2 ${team2}`;
+
+      // MT/FT et BTTS
+      const mtft = adj2 > adj1 ? "2/2 ou 2/X" : "1/1 ou 1/X";
+
+      document.getElementById('result').innerHTML = `
+        <p>🎯 <b>Classification :</b> Léger déséquilibre</p>
+        <p>📊 <b>Prédiction de score :</b> ${prediction}</p>
+        <p>⏱ <b>MT/FT :</b> ${mtft}</p>
+        <p>⚽ <b>BTTS :</b> ✅ Oui possible</p>
+      `;
+    }
+  </script>
+</body>
+</html>
